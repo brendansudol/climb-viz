@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Climb Profile — Axonometric</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="shell">
+    <h1>Climb Profile</h1>
+    <p class="subtitle">Axonometric elevation profile. Download SVG/PNG.</p>
+  </header>
+
+  <main class="shell">
+    <section class="stage" aria-label="Chart stage">
+      <div id="profile-host" role="img" aria-label="Rendered elevation profile"></div>
+    </section>
+
+    <section id="controls" class="controls" aria-label="Live controls"></section>
+
+    <div class="shell" style="display:flex; gap:8px; margin:12px auto 24px;">
+      <button id="download-svg" disabled>Download SVG</button>
+      <button id="download-png" disabled>Download PNG</button>
+    </div>
+  </main>
+
+  <footer class="shell footnote">
+    Built for cyclists. No external libraries. © You.
+  </footer>
+
+  <!-- Optional embedded data (the page default). Overridden per-visit by a
+       ?data=... URL param (plain JSON or base64 JSON — the browser's own
+       percent-decoding is applied automatically; do NOT double-encode), and
+       programmatically by setting window.CLIMB_DATA before app.js loads.
+
+       "startElevation" (meters, optional): altitude at km 0. When provided, the
+       elevation axis shows true altitudes instead of relative gain. -->
+  <script type="application/json" id="climb-data">
+  {
+    "name": "Grand Colombier",
+    "startElevation": 305,
+    "segments": [
+      { "km": 1.0, "grade": 5.8 }, { "km": 1.0, "grade": 7.4 }, { "km": 1.0, "grade": 9.1 },
+      { "km": 1.0, "grade": 9.3 }, { "km": 1.0, "grade": 5.9 }, { "km": 1.0, "grade": 11.9 },
+      { "km": 1.0, "grade": 10.4 }, { "km": 1.0, "grade": 5.0 }, { "km": 1.0, "grade": 4.1 },
+      { "km": 1.0, "grade": 8.6 }, { "km": 1.0, "grade": 7.9 }, { "km": 1.0, "grade": 9.3 },
+      { "km": 1.0, "grade": 5.1 }, { "km": 1.0, "grade": 3.8 }, { "km": 1.0, "grade": 4.4 },
+      { "km": 1.0, "grade": 7.3 }, { "km": 0.7, "grade": 6.2 }
+    ]
+  }
+  </script>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

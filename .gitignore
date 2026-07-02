@@ -1,0 +1,5 @@
+# Local editor / agent tooling
+.claude/
+
+# OS cruft
+.DS_Store

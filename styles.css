@@ -1,0 +1,114 @@
+:root{
+  /* Page palette */
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --ink: #111827;   /* dark text */
+  --muted: #6b7280; /* secondary text */
+
+  /* Chart palette (used inside SVG; inlined onto <svg> for SVG/PNG export).
+     Every color the chart uses lives here — except the slope buckets, which
+     are data-driven and defined in CONFIG.slopeColors (they're written as
+     literal fill attributes, so they survive export automatically). */
+  --chart-bg: #ffffff;
+  --face-yellow: #f7e84a;
+  --face-stroke: #9aa1aa;
+  --grid: rgba(0,0,0,.18);
+  --road-stroke: #2c2c2c;
+  --centerline: #ffffff;
+  --axis: #111827;        /* axis lines, ticks, title */
+  --axis-muted: #6b7280;  /* axis captions, subtitle */
+  --label: #374151;       /* tick labels, legend text */
+
+  /* Platform shelf */
+  --platform: #d1d5db;      /* shelf top surface */
+  --platform-wall: #c0c6cf; /* vertical wall at x=0 (slightly darker) */
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body{
+  margin: 0;
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Arial;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.shell { width: min(1150px, 92vw); margin: 18px auto; }
+header.shell { margin-top: 24px; }
+h1{ font-weight: 700; letter-spacing: .2px; margin: 0 0 .25rem; }
+.subtitle{ color: var(--muted); margin: 0 0 1rem; }
+.footnote{ color: var(--muted); text-align: center; margin: 20px auto 40px; }
+
+.stage{
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  min-height: 240px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+button{
+  appearance: none;
+  border: 1px solid #d0d7de;
+  border-radius: 9px;
+  padding: 10px 14px;
+  cursor: pointer;
+  background: #f9fafb;
+  color: var(--ink);
+  font-weight: 600;
+}
+button:disabled{ opacity: .6; cursor: not-allowed; }
+
+/* Live control panel */
+.controls{
+  margin: 16px 0 4px;
+  padding: 14px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fbfcfd;
+}
+.controls-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.controls-head h2{
+  font-size: 12px;
+  margin: 0;
+  color: var(--muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+}
+.ctrl-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px 22px;
+}
+.ctrl{ display: flex; flex-direction: column; gap: 5px; font-size: 13px; }
+.ctrl-label{ display: flex; justify-content: space-between; color: var(--ink); font-weight: 600; }
+.ctrl-label .val{ color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ctrl input[type=range]{ width: 100%; accent-color: #1261A0; margin: 0; }
+.ctrl select{ padding: 6px 8px; border: 1px solid #d0d7de; border-radius: 8px; background: #fff; font: inherit; }
+.ctrl.checkbox{ flex-direction: row; align-items: center; gap: 8px; font-weight: 600; }
+.ctrl.checkbox input{ width: 16px; height: 16px; accent-color: #1261A0; }
+#reset-controls{ padding: 6px 12px; font-size: 13px; font-weight: 600; }
+
+#profile-host { width: 100%; padding: 10px; }
+
+/* The SVG carries only a viewBox (no fixed width/height), so it scales
+   to its container instead of overflowing on narrow screens. */
+#profile-host svg{
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Optional print support */
+@media print{
+  @page{ size: A4 landscape; margin: 10mm; }
+}
